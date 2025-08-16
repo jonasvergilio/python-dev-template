@@ -1,0 +1,40 @@
+// .devcontainer/devcontainer.json
+{
+  "name": "Python 3 Development",
+
+  // Diz ao Dev Containers para construir o ambiente a partir do Dockerfile na raiz.
+  "build": {
+    "dockerfile": "../Dockerfile"
+  },
+
+  // Mapeia a pasta do projeto local para o diretório /workspace dentro do container.
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+  "workspaceFolder": "/workspace",
+
+  // Configurações e extensões a serem aplicadas DENTRO do VS Code no container.
+  "customizations": {
+    "vscode": {
+      "settings": {
+        // Aponta para o interpretador Python correto dentro do container.
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "python.analysis.autoImportCompletions": true,
+        "python.analysis.typeCheckingMode": "basic"
+      },
+      // Lista de extensões essenciais para desenvolvimento Python.
+      // Elas serão instaladas automaticamente dentro do container.
+      "extensions": [
+        "ms-python.python", // Suporte oficial da Microsoft para Python
+        "ms-python.vscode-pylance", // Linter e IntelliSense poderosos
+        "ms-azuretools.vscode-docker" // Para gerenciar Docker
+      ]
+    }
+  },
+
+  // Comando executado APÓS a criação do container.
+  // Instala as bibliotecas do requirements.txt automaticamente.
+  "postCreateCommand": "pip install -r requirements.txt",
+
+  // Executa os comandos como o usuário root dentro do container.
+  "remoteUser": "root"
+}
